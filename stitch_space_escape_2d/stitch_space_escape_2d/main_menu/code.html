@@ -1,0 +1,166 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPACE ESCAPE — Main Menu</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-space-navy': '#0B1021',
+        'electric-cyan': '#22D3EE',
+        'warm-amber-gold': '#F59E0B',
+        'signal-crimson': '#EF4444',
+        'crisp-starlight': '#F8FAFC',
+        'surface': '#0B1021',
+        'surface-container': '#161B2C',
+        'on-surface': '#F8FAFC',
+        'on-surface-muted': '#A6AAC1',
+        'outline': '#2B3042',
+        'primary': '#F59E0B',
+        'on-primary': '#0B1021',
+        'secondary': '#22D3EE',
+        'on-secondary': '#0B1021',
+        'danger': '#EF4444',
+        'on-danger': '#0B1021',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '8px',
+        'gutter-sm': '16px',
+        'gutter-md': '24px',
+        'gutter-lg': '32px',
+        'page-margin': '16px',
+        'dock-buffer': '24px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Albert Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-lg': ['16px', { lineHeight: '20px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '80ms',
+        'surface-enter': '200ms',
+        'surface-exit': '120ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    .chamfer-btn {
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-secondary selection:text-on-secondary">
+  <div class="relative min-h-[884px] w-full max-w-[430px] mx-auto bg-surface overflow-hidden flex flex-col justify-between" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Full-bleed Marvel-Inspired Cosmic Scrapyard Backdrop & 3-Lane Rails -->
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDP344506pzAUEqBzaFEdz8swwWB3QANHJ_Z0k9C9sCMqb6LlmUdBCBNcn0bIsKXqr2gUi69M_UAJvx3s6wHmzhnUExm9L8Rk97JXXL867kpxlrfpdREU3YD3M5QFg3I3t6dpZM2J_IPANsHReAvadmzuO-Tbn3rrzTF7eLK0yvR34j6kCi_g9tQA0gpmy42kXjI3o0nyLSx8PDhCN2SMCEioXGvk_WNsOqYALViNVRf93X8oHxiUjHj1miRTr44A" alt="Armored starfighter hovering in the orbital scrapyard" class="w-full h-full object-cover object-center">
+      <!-- Subtle top/bottom dark navy scrim for crisp HUD & CTA readability -->
+      <div class="absolute inset-0 bg-gradient-to-b from-surface/75 via-transparent to-surface/85"></div>
+      <!-- 3-Lane Vertical Rails (3 equal lanes) -->
+      <div class="absolute inset-0 grid grid-cols-3">
+        <div class="border-r border-outline/40 h-full"></div>
+        <div class="border-r border-outline/40 h-full"></div>
+        <div class="h-full"></div>
+      </div>
+    </div>
+
+    <!-- Top Safe-Area Bar: Sound Toggle & Settings Gear (top-right, 16px padding) -->
+    <header class="relative z-10 w-full px-gutter-sm pt-gutter-sm flex items-center justify-end gap-gutter-xs">
+      <!-- COMPONENT: button-icon (Sound Toggle) -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sound" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <!-- COMPONENT: button-icon (Settings) -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open settings" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-secondary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Upper Center: Title + Best Score (No boxes or pill badges) -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-between px-gutter-sm pt-gutter-sm pb-gutter-md">
+      <div class="flex flex-col items-center text-center gap-gutter-xs">
+        <!-- COMPONENT: typography-display -->
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg uppercase tracking-tight text-on-surface text-balance">SPACE ESCAPE</h1>
+
+        <div class="flex items-baseline justify-center gap-gutter-xs">
+          <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted" data-design-text-token="label-sm">BEST:</span>
+          <span class="font-headline text-headline-md tabular-nums text-secondary" data-design-text-token="headline-md">12,480</span>
+        </div>
+      </div>
+
+      <!-- Open Center Breathing Room for Hero Starfighter -->
+      <div class="flex-1" aria-hidden="true"></div>
+
+      <!-- Lower-Middle Thumb Zone: Primary PLAY CTA + Lifetime Shards Counter -->
+      <div class="w-full max-w-[280px] flex flex-col items-center gap-gutter-sm">
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="chamfer-btn w-full bg-primary text-on-primary py-4 px-8 flex items-center justify-center transition-transform duration-state-change ease-state-change active:scale-95 hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary">
+          <span class="font-label text-label-lg uppercase tracking-widest" data-design-text-token="label-lg">PLAY</span>
+        </button>
+
+        <!-- Clean Lifetime Energy Shards Counter -->
+        <div class="flex items-center justify-center gap-gutter-xs py-gutter-xs">
+          <svg width="16" height="16" viewBox="0 0 24 24" class="text-primary" fill="currentColor" aria-hidden="true">
+            <polygon points="12 2 20 12 12 22 4 12"></polygon>
+          </svg>
+          <span class="font-label text-label-lg tabular-nums text-on-surface" data-design-text-token="label-lg">1,240</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted" data-design-text-token="label-sm">SHARDS</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Safe-Area Dock: 24px non-clickable buffer + 1px divider + 60px Ad Banner Slot -->
+    <footer class="relative z-10 w-full flex flex-col">
+      <div class="h-dock-buffer w-full pointer-events-none" aria-hidden="true"></div>
+      <!-- COMPONENT: banner-info -->
+      <div role="region" aria-label="Advertisement slot" data-component-id="banner-info" data-component-type="banner" data-component-variant="info" class="w-full h-[60px] bg-surface border-t border-outline flex items-center justify-center px-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-on-surface-muted" data-design-text-token="label-sm">AD BANNER SLOT (OFFLINE-SAFE)</span>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
